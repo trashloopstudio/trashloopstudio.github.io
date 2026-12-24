@@ -61,9 +61,7 @@
 </head>
 <body>
     <header>
-
         <!-- NOME DELL'APP -->
-
         <h1>QR flash</h1>
         <p class="subtitle">Privacy Policy &mdash; Un progetto di TrashLoop Studio</p>
     </header>
@@ -73,24 +71,27 @@
         <p>L'applicazione <strong>QR flash</strong> è sviluppata e gestita da <strong>Cristian Salmoiraghi</strong> nell'ambito del progetto personale e indipendente <strong>TrashLoop Studio</strong>. Per qualsiasi domanda o richiesta relativa alla privacy è possibile contattare lo sviluppatore all'indirizzo email: <a href="mailto:trashloopstudio@gmail.com">trashloopstudio@gmail.com</a>.</p>
 
         <h2>2. Dati Raccolti e Trattamento Locale</h2>
-        <p><strong>QR flash</strong> è progettata nel rispetto della privacy dell'utente e funziona interamente in locale sul dispositivo:</p>
+        <p><strong>QR flash</strong> è progettata secondo il principio della privacy by design e funziona interamente in locale sul dispositivo dell'utente:</p>
         <ul>
-            <li><strong>Nessuna raccolta su server esterni:</strong> L'applicazione non richiede registrazione, non crea profili utente e non trasmette dati personali, statistiche d'uso o contenuti a server esterni o di terze parti.</li>
+            <li><strong>Nessuna raccolta su server esterni:</strong> L'applicazione non richiede registrazione, non crea profili utente e non trasmette dati personali, immagini, statistiche d'uso o contenuti a server esterni o di terze parti.</li>
+            <li><strong>Elaborazione locale di immagini e QR code:</strong> Le immagini selezionate dall'utente come sfondo personalizzato e i codici QR generati vengono elaborati esclusivamente nella memoria locale del dispositivo (in memoria temporanea/RAM o nella cache locale dell'app) e non vengono mai caricati sul cloud né condivisi con lo sviluppatore.</li>
             <li><strong>Archiviazione locale:</strong> Eventuali impostazioni, link o contenuti salvati dall'utente rimangono memorizzati esclusivamente nella memoria interna del dispositivo e vengono eliminati disinstallando l'app o cancellandone i dati.</li>
         </ul>
 
-        <h2>3. Autorizzazioni del Dispositivo Utilizzate</h2>
-        <p>Per offrire le proprie funzionalità principali, l'app può richiedere o utilizzare le seguenti autorizzazioni di sistema:</p>
+        <h2>3. Autorizzazioni e Funzionalità del Dispositivo Utilizzate</h2>
+        <p>Per offrire le proprie funzionalità principali, l'app può richiedere o utilizzare le seguenti autorizzazioni di sistema o selettori nativi di Android:</p>
         <ul>
-            <!-- ADATTA O RIMUOVI I PUNTI IN BASE ALL'APP -->
             <li><strong>Accesso agli Appunti (Clipboard):</strong> L'app accede temporaneamente al contenuto degli appunti del dispositivo esclusivamente su iniziativa dell'utente o al momento dell'apertura della funzione di incolla rapido (QR flash), al solo scopo di agevolare l'inserimento di URL. Il contenuto letto viene elaborato solo in locale e non viene mai inviato all'esterno.</li>
+            <li><strong>Accesso a Foto e Media / Selettore Foto (Photo Picker):</strong> L'app consente all'utente di selezionare un'immagine dalla galleria del dispositivo per personalizzare lo sfondo del codice QR. L'accesso avviene esclusivamente all'immagine scelta esplicitamente dall'utente tramite il selettore di sistema (o autorizzazione di lettura dei file multimediali) e viene utilizzato unicamente per la generazione grafica in locale del codice QR.</li>
+            <li><strong>Salvataggio nella Memoria / Galleria (esportazione):</strong> Qualora l'utente decida di salvare o esportare il codice QR personalizzato sul dispositivo, l'app utilizza le API di sistema per scrivere il file immagine nella memoria locale del telefono.</li>
+            <li><strong>Condivisione tramite Sistema (Share Sheet):</strong> L'app include una funzione per condividere l'immagine del codice QR generato. La condivisione avviene esclusivamente su comando diretto dell'utente tramite il menu nativo di condivisione del sistema operativo (es. verso app di messaggistica o email scelte dall'utente) senza alcun transito su server dello sviluppatore.</li>
         </ul>
 
         <h2>4. Servizi di Terze Parti e Pubblicità</h2>
-        <p>L'applicazione non integra reti pubblicitarie, strumenti di tracciamento o SDK di analisi di terze parti. Qualora l'app venga scaricata tramite store ufficiali (es. Google Play Store o Apple App Store), tali piattaforme potrebbero raccogliere dati tecnici autonomi secondo le rispettive informative sulla privacy.</p>
+        <p>L'applicazione non integra reti pubblicitarie, strumenti di tracciamento o SDK di analisi di terze parti. Qualora l'app venga scaricata tramite store ufficiali (es. Google Play Store), tale piattaforma potrebbe raccogliere dati tecnici autonomi secondo le rispettive informative sulla privacy.</p>
 
         <h2>5. Sicurezza e Diritti dell'Utente (GDPR)</h2>
-        <p>Non essendoci alcuna raccolta o conservazione di dati personali sui sistemi dello sviluppatore, l'utente mantiene il pieno controllo sulle proprie informazioni direttamente dal proprio dispositivo, in conformità con il Regolamento UE 2016/679 (GDPR).</p>
+        <p>In conformità con il Regolamento UE 2016/679 (GDPR), poiché tutti i dati e i file multimediali sono trattati esclusivamente in locale senza alcuna raccolta o conservazione sui sistemi dello sviluppatore, l'utente mantiene in ogni momento il pieno controllo e la disponibilità delle proprie informazioni direttamente dal proprio dispositivo.</p>
 
         <h2>6. Modifiche alla Presente Privacy Policy</h2>
         <p>Lo sviluppatore si riserva il diritto di aggiornare questa informativa qualora venissero introdotte nuove funzionalità nell'applicazione. Eventuali modifiche saranno pubblicate su questa pagina con la relativa data di aggiornamento.</p>
