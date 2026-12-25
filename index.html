@@ -5,58 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trashloop studio</title>
   <style>
-    /* Tema Scuro Morbido - LED Rosso Neon */
+    /* Tema Scuro Sofisticato - LED Viola/Lilla */
     :root {
-      --bg-color: #1c1e24;
-      --surface-color: #24272f;
-      --text-main: #e8eaef;
-      --text-muted: #989eab;
-      --text-card: #b8bec9;
-      --btn-bg: #e2e5ec;
-      --btn-text: #1c1e24;
-      --support-bg: #282b34;
-      --app-border: #363a45;
+      --bg-color: #1f2128;
+      --surface-color: #272a33;
+      --text-main: #e2e4ea;
+      --text-muted: #969ba8;
+      --text-card: #b4b9c5;
+      --btn-bg: #dcdfe6;
+      --btn-text: #1f2128;
+      --support-bg: #2b2e38;
+      --app-border: #3a3e4a;
 
-      /* Aura LED Rosso */
-      --led-core: #ff3b5c;
+      /* Aura LED Viola/Lilla */
+      --led-core: #c06cff;
       --led-aura-card: 
-        0 0 6px rgba(255, 59, 92, 0.75),
-        0 0 18px rgba(255, 59, 92, 0.45),
-        0 0 34px rgba(255, 59, 92, 0.2),
-        inset 0 0 10px rgba(255, 59, 92, 0.25);
+        0 0 6px rgba(192, 108, 255, 0.7),
+        0 0 18px rgba(192, 108, 255, 0.4),
+        0 0 32px rgba(192, 108, 255, 0.18),
+        inset 0 0 10px rgba(192, 108, 255, 0.22);
       --led-aura-line: 
-        0 0 5px #ff3b5c,
-        0 0 12px rgba(255, 59, 92, 0.8),
-        0 0 24px rgba(255, 59, 92, 0.45);
-      --led-icon-glow: drop-shadow(0 0 5px rgba(255, 59, 92, 0.85));
+        0 0 5px #c06cff,
+        0 0 12px rgba(192, 108, 255, 0.75),
+        0 0 24px rgba(192, 108, 255, 0.4);
+      --led-icon-glow: drop-shadow(0 0 5px rgba(192, 108, 255, 0.85));
+      --led-text-glow: 0 0 8px rgba(192, 108, 255, 0.45);
       --logo-filter: none;
     }
 
-    /* Tema Chiaro Morbido - LED Azzurro Neon */
+    /* Tema Chiaro Sofisticato - LED Verde Smeraldo */
     [data-theme="light"] {
-      --bg-color: #e6e9ef;
-      --surface-color: #f2f4f8;
-      --text-main: #22252c;
-      --text-muted: #5c6270;
-      --text-card: #434854;
-      --btn-bg: #22252c;
-      --btn-text: #f2f4f8;
-      --support-bg: #dce0e8;
-      --app-border: #cbd1dc;
+      --bg-color: #dfe2e8;
+      --surface-color: #eceef2;
+      --text-main: #282b33;
+      --text-muted: #5d6270;
+      --text-card: #454a57;
+      --btn-bg: #282b33;
+      --btn-text: #eceef2;
+      --support-bg: #d4d8e0;
+      --app-border: #c2c7d2;
 
-      /* Aura LED Azzurro */
-      --led-core: #0099ff;
+      /* Aura LED Verde */
+      --led-core: #00b86b;
       --led-aura-card: 
-        0 0 6px rgba(0, 153, 255, 0.65),
-        0 0 18px rgba(0, 153, 255, 0.4),
-        0 0 32px rgba(0, 153, 255, 0.2),
-        inset 0 0 10px rgba(0, 153, 255, 0.18);
+        0 0 6px rgba(0, 184, 107, 0.65),
+        0 0 18px rgba(0, 184, 107, 0.38),
+        0 0 32px rgba(0, 184, 107, 0.18),
+        inset 0 0 10px rgba(0, 184, 107, 0.18);
       --led-aura-line: 
-        0 0 5px #0099ff,
-        0 0 12px rgba(0, 153, 255, 0.75),
-        0 0 24px rgba(0, 153, 255, 0.4);
-      --led-icon-glow: drop-shadow(0 0 5px rgba(0, 153, 255, 0.8));
-      --logo-filter: invert(0.88) hue-rotate(180deg);
+        0 0 5px #00b86b,
+        0 0 12px rgba(0, 184, 107, 0.7),
+        0 0 24px rgba(0, 184, 107, 0.38);
+      --led-icon-glow: drop-shadow(0 0 5px rgba(0, 184, 107, 0.8));
+      --led-text-glow: 0 0 8px rgba(0, 184, 107, 0.35);
+      --logo-filter: invert(0.84) hue-rotate(180deg);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,35 +68,68 @@
       background: var(--bg-color); 
       color: var(--text-main); 
       line-height: 1.6; 
-      padding: 24px 20px 48px; 
+      padding: 20px 20px 48px; 
       transition: background-color 0.4s ease, color 0.4s ease;
     }
 
     .container { max-width: 760px; margin: 0 auto; }
 
-    /* Logo in cima sopra a tutto */
-    .top-brand {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .logo-img {
-      max-width: 260px;
-      width: 100%;
-      height: auto;
-      margin: 0 auto;
-      display: block;
-      filter: var(--logo-filter);
-      transition: filter 0.4s ease;
-    }
-
-    /* Barra controlli a sinistra */
+    /* Barra navigazione in cima a tutto, allineata a destra */
     nav { 
       display: flex; 
       align-items: center;
-      justify-content: flex-start;
+      justify-content: flex-end;
       gap: 12px;
-      padding: 8px 0 16px;
+      padding: 6px 0 16px;
+      width: 100%;
+    }
+
+    /* Contenitore link scorrevole a sinistra del bottone menu */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      max-width: 0;
+      opacity: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      scrollbar-width: none; /* Nasconde barra su Firefox */
+      -ms-overflow-style: none; /* Nasconde barra su IE/Edge */
+      transform: translateX(12px);
+      transition: max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1), 
+                  opacity 0.35s ease, 
+                  transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                  margin-right 0.35s ease;
+    }
+
+    /* Nasconde barra di scorrimento su Chrome/Safari */
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links.open {
+      /* Occupa al massimo lo spazio disponibile senza uscire dallo schermo */
+      max-width: calc(100% - 108px);
+      opacity: 1;
+      margin-right: 6px;
+      transform: translateX(0);
+    }
+
+    .nav-links a { 
+      color: var(--text-muted); 
+      text-decoration: none; 
+      font-size: 0.85rem; 
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding-bottom: 3px; 
+      flex-shrink: 0;
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--text-main); }
+    .nav-links a.active { 
+      color: var(--text-main); 
+      border-bottom: 2px solid var(--led-core);
+      text-shadow: var(--led-text-glow);
     }
 
     /* Bottoni quadrati con aura LED */
@@ -151,48 +186,7 @@
       transition: filter 0.4s ease, stroke 0.4s ease;
     }
 
-    /* Link che escono verso destra */
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      max-width: 0;
-      opacity: 0;
-      overflow: hidden;
-      white-space: nowrap;
-      transform: translateX(-10px);
-      transition: max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1), 
-                  opacity 0.35s ease, 
-                  transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-                  margin-left 0.35s ease;
-    }
-
-    .nav-links.open {
-      max-width: 400px;
-      opacity: 1;
-      margin-left: 8px;
-      transform: translateX(0);
-    }
-
-    .nav-links a { 
-      color: var(--text-muted); 
-      text-decoration: none; 
-      font-size: 0.95rem; 
-      font-weight: 500; 
-      padding-bottom: 3px; 
-      transition: color 0.25s ease;
-    }
-    .nav-links a:hover { color: var(--text-main); }
-    .nav-links a.active { 
-      color: var(--text-main); 
-      border-bottom: 2px solid var(--led-core);
-      text-shadow: 0 0 8px rgba(255, 59, 92, 0.4);
-    }
-    [data-theme="light"] .nav-links a.active {
-      text-shadow: 0 0 8px rgba(0, 153, 255, 0.35);
-    }
-
-    /* Barra LED pura (solo linea luminosa, nessun rettangolo) */
+    /* Barra LED pura divisoria */
     .led-divider {
       height: 2px;
       width: 100%;
@@ -202,10 +196,20 @@
       transition: background-color 0.4s ease, box-shadow 0.4s ease;
     }
 
-    /* Sottotitolo */
+    /* Logo e sottotitolo sotto la barra superiore */
     header { 
       text-align: center; 
-      margin: 36px 0 42px; 
+      margin: 34px 0 42px; 
+    }
+
+    .logo-img {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 16px;
+      display: block;
+      filter: var(--logo-filter);
+      transition: filter 0.4s ease;
     }
 
     .subtitle { 
@@ -301,17 +305,17 @@
   </style>
 </head>
 
-<body>
+  <body>
 
   <div class="container">
 
-    <!-- 1. Immagine in cima sopra a tutto -->
-    <div class="top-brand">
-      <img src="./assets/trashloop_banner.png" alt="Trashloop studio" class="logo-img">
-    </div>
-
-    <!-- 2. Due bottoni a sinistra e menu che esce a destra -->
+    <!-- 1. In alto a tutto, allineato a destra: [Link scorrevoli] <- [Menu] [Tema] -->
     <nav>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Homepage</a>
+        <a href="chi-sono.html">Chi sono</a>
+      </div>
+
       <button class="icon-btn menu-toggle" id="menuBtn" aria-label="Apri menu" aria-expanded="false">
         <span class="bar"></span>
         <span class="bar"></span>
@@ -319,7 +323,7 @@
       </button>
 
       <button class="icon-btn theme-toggle" id="themeBtn" aria-label="Cambia tema" title="Cambia tema chiaro/scuro">
-        <!-- Icona Sole pulita -->
+        <!-- Icona Sole -->
         <svg id="iconSun" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="4"></circle>
           <line x1="12" y1="2" x2="12" y2="5"></line>
@@ -331,23 +335,19 @@
           <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
           <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
         </svg>
-        <!-- Icona Luna pulita -->
+        <!-- Icona Luna -->
         <svg id="iconMoon" viewBox="0 0 24 24" style="display: none;">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
-
-      <div class="nav-links" id="navLinks">
-        <a href="index.html" class="active">Homepage</a>
-        <a href="chi-sono.html">Chi sono</a>
-      </div>
     </nav>
 
     <!-- Barra luminosa divisoria -->
     <div class="led-divider"></div>
 
-    <!-- Sottotitolo -->
+    <!-- 2. Logo e Sottotitolo -->
     <header>
+      <img src="./assets/trashloop_banner.png" alt="Trashloop studio" class="logo-img">
       <p class="subtitle">
         Sviluppatore indipendente, creo app per il gusto di farlo.
       </p>
