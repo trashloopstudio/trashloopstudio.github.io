@@ -29,7 +29,7 @@
         0 0 12px rgba(255, 59, 92, 0.8),
         0 0 24px rgba(255, 59, 92, 0.45);
       --led-icon-glow: drop-shadow(0 0 5px rgba(255, 59, 92, 0.85));
-      --logo-blend: lighten;
+      --logo-filter: none;
     }
 
     /* Tema Chiaro Morbido - LED Azzurro Neon */
@@ -56,7 +56,7 @@
         0 0 12px rgba(0, 153, 255, 0.75),
         0 0 24px rgba(0, 153, 255, 0.4);
       --led-icon-glow: drop-shadow(0 0 5px rgba(0, 153, 255, 0.8));
-      --logo-blend: multiply;
+      --logo-filter: invert(0.88) hue-rotate(180deg);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -84,7 +84,8 @@
       height: auto;
       margin: 0 auto;
       display: block;
-      mix-blend-mode: var(--logo-blend);
+      filter: var(--logo-filter);
+      transition: filter 0.4s ease;
     }
 
     /* Barra controlli a sinistra */
@@ -428,3 +429,4 @@
   </script>
 </body>
 </html>
+
