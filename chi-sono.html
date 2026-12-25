@@ -5,57 +5,243 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chi sono - Trashloop studio</title>
   <style>
+    /* Tema Scuro Sofisticato - LED Viola/Lilla */
+    :root {
+      --bg-color: #1f2128;
+      --surface-color: #272a33;
+      --text-main: #e2e4ea;
+      --text-muted: #969ba8;
+      --text-card: #b4b9c5;
+      --support-bg: #2b2e38;
+      --tag-bg: #2f333e;
+      --tag-border: #434857;
+
+      /* Aura LED Viola/Lilla */
+      --led-core: #c06cff;
+      --led-aura-card: 
+        0 0 6px rgba(192, 108, 255, 0.7),
+        0 0 18px rgba(192, 108, 255, 0.4),
+        0 0 32px rgba(192, 108, 255, 0.18),
+        inset 0 0 10px rgba(192, 108, 255, 0.22);
+      --led-aura-line: 
+        0 0 5px #c06cff,
+        0 0 12px rgba(192, 108, 255, 0.75),
+        0 0 24px rgba(192, 108, 255, 0.4);
+      --led-icon-glow: drop-shadow(0 0 5px rgba(192, 108, 255, 0.85));
+      --led-text-glow: 0 0 8px rgba(192, 108, 255, 0.45);
+    }
+
+    /* Tema Chiaro Sofisticato - LED Verde Smeraldo */
+    [data-theme="light"] {
+      --bg-color: #dfe2e8;
+      --surface-color: #eceef2;
+      --text-main: #282b33;
+      --text-muted: #5d6270;
+      --text-card: #454a57;
+      --support-bg: #d4d8e0;
+      --tag-bg: #e1e4eb;
+      --tag-border: #c5cad6;
+
+      /* Aura LED Verde */
+      --led-core: #00b86b;
+      --led-aura-card: 
+        0 0 6px rgba(0, 184, 107, 0.65),
+        0 0 18px rgba(0, 184, 107, 0.38),
+        0 0 32px rgba(0, 184, 107, 0.18),
+        inset 0 0 10px rgba(0, 184, 107, 0.18);
+      --led-aura-line: 
+        0 0 5px #00b86b,
+        0 0 12px rgba(0, 184, 107, 0.7),
+        0 0 24px rgba(0, 184, 107, 0.38);
+      --led-icon-glow: drop-shadow(0 0 5px rgba(0, 184, 107, 0.8));
+      --led-text-glow: 0 0 8px rgba(0, 184, 107, 0.35);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #141518; color: #eceef2; line-height: 1.6; padding: 32px 20px 48px; }
-    
+
+    body { 
+      font-family: system-ui, -apple-system, sans-serif; 
+      background: var(--bg-color); 
+      color: var(--text-main); 
+      line-height: 1.6; 
+      padding: 20px 20px 48px; 
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
     .container { max-width: 760px; margin: 0 auto; }
 
-    /* Menu di navigazione */
-    nav {
+    /* Barra navigazione in cima a tutto, allineata a destra */
+    nav { 
+      display: flex; 
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 6px 0 16px;
+      width: 100%;
+    }
+
+    /* Contenitore link scorrevole a sinistra del bottone menu */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      max-width: 0;
+      opacity: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      transform: translateX(12px);
+      transition: max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1), 
+                  opacity 0.35s ease, 
+                  transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                  margin-right 0.35s ease;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links.open {
+      max-width: calc(100% - 108px);
+      opacity: 1;
+      margin-right: 6px;
+      transform: translateX(0);
+    }
+
+    .nav-links a { 
+      color: var(--text-muted); 
+      text-decoration: none; 
+      font-size: 0.85rem; 
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding-bottom: 3px; 
+      flex-shrink: 0;
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--text-main); }
+    .nav-links a.active { 
+      color: var(--text-main); 
+      border-bottom: 2px solid var(--led-core);
+      text-shadow: var(--led-text-glow);
+    }
+
+    /* Bottoni quadrati con aura LED */
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      background: var(--surface-color);
+      border: 1.5px solid var(--led-core);
+      border-radius: 11px;
+      cursor: pointer;
       display: flex;
       justify-content: center;
-      gap: 24px;
-      margin-bottom: 40px;
+      align-items: center;
+      box-shadow: var(--led-aura-card);
+      transition: transform 0.12s ease, box-shadow 0.3s ease, background-color 0.4s ease;
+      flex-shrink: 0;
     }
-    nav a {
-      color: #9499a6;
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      padding-bottom: 4px;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: #f4f5f7; }
-    nav a.active {
-      color: #f4f5f7;
-      border-bottom: 2px solid #e2e5ec;
-    }
-    
-    header { text-align: center; margin-bottom: 40px; }
-    h1 { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; color: #f4f5f7; }
-    .subtitle { color: #9499a6; font-size: 1.05rem; letter-spacing: 0.02em; max-width: 520px; margin: 0 auto; }
 
-    /* Box contenuto principale stile .card */
-    .about-card {
-      background: #1d1f24;
-      border: 1px solid #2c3038;
-      border-radius: 14px;
-      padding: 32px;
-      margin-bottom: 24px;
+    .icon-btn:active { transform: scale(0.90); }
+    .icon-btn.active {
+      transform: scale(0.94);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 12px var(--led-core);
     }
+
+    /* Linee Hamburger luminose */
+    .menu-toggle {
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bar {
+      width: 18px;
+      height: 2px;
+      background-color: var(--text-main);
+      border-radius: 2px;
+      filter: var(--led-icon-glow);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, filter 0.4s ease;
+    }
+
+    .menu-toggle.active .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+    .menu-toggle.active .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Icone Sole/Luna luminose */
+    .theme-toggle svg { 
+      width: 20px; 
+      height: 20px; 
+      stroke: var(--text-main);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: var(--led-icon-glow);
+      transition: filter 0.4s ease, stroke 0.4s ease;
+    }
+
+    /* Barra LED pura divisoria */
+    .led-divider {
+      height: 2px;
+      width: 100%;
+      background-color: var(--led-core);
+      border-radius: 2px;
+      box-shadow: var(--led-aura-line);
+      transition: background-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* Intestazione pagina */
+    header { 
+      text-align: center; 
+      margin: 34px 0 38px; 
+    }
+    h1 { 
+      font-size: 2rem; 
+      font-weight: 700; 
+      letter-spacing: -0.02em; 
+      margin-bottom: 8px; 
+      color: var(--text-main); 
+    }
+    .subtitle { 
+      color: var(--text-muted); 
+      font-size: 1.05rem; 
+      letter-spacing: 0.02em; 
+      max-width: 520px; 
+      margin: 0 auto; 
+    }
+
+    /* Box contenuto principale stile .card con LED */
+    .about-card {
+      background: var(--surface-color);
+      border: 1.5px solid var(--led-core);
+      box-shadow: var(--led-aura-card);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 26px;
+      transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .avatar-img {
+      display: block;
+      margin: 0 auto 24px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--led-core);
+      transition: border-color 0.4s ease;
+    }
+
     .about-card h2 {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       margin-bottom: 16px;
-      color: #f4f5f7;
+      color: var(--text-main);
       letter-spacing: -0.01em;
     }
     .about-card p {
-      color: #b0b5c0;
+      color: var(--text-card);
       margin-bottom: 16px;
       font-size: 1rem;
-    }
-    .about-card p:last-child {
-      margin-bottom: 0;
     }
 
     /* Tag degli interessi */
@@ -63,35 +249,88 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 20px;
+      margin-top: 24px;
     }
     .tag {
-      background: #252830;
-      color: #d1d5df;
-      border: 1px solid #383d47;
-      padding: 5px 12px;
+      background: var(--tag-bg);
+      color: var(--text-main);
+      border: 1px solid var(--tag-border);
+      padding: 5px 13px;
       border-radius: 20px;
       font-size: 0.85rem;
+      transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
     }
 
-    .support-wrap { text-align: center; margin: 36px 0 12px; }
-    .btn-support { display: inline-block; background: #252830; color: #eceef2; border: 1px solid #383d47; font-weight: 600; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-size: 0.95rem; }
-    .btn-support:hover { background: #2e323c; }
+    /* Tasto PayPal */
+    .support-wrap { text-align: center; margin: 40px 0 44px; }
+    .btn-support { 
+      display: inline-block; 
+      background: var(--support-bg); 
+      color: var(--text-main); 
+      border: 1.5px solid var(--led-core); 
+      box-shadow: var(--led-aura-card);
+      font-weight: 600; 
+      text-decoration: none; 
+      padding: 12px 24px; 
+      border-radius: 11px; 
+      font-size: 0.95rem; 
+      transition: transform 0.15s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .btn-support:active { transform: scale(0.96); }
 
-    footer { text-align: center; margin-top: 48px; font-size: 0.85rem; color: #767b87; }
-    footer a { color: #9fa4b0; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    /* Footer */
+    footer { 
+      text-align: center; 
+      margin-top: 24px; 
+      font-size: 0.85rem; 
+      color: var(--text-muted); 
+    }
+    footer a { color: var(--text-main); text-decoration: none; opacity: 0.85; }
+    footer a:hover { opacity: 1; }
   </style>
 </head>
-<body>
+
+  <body>
+
   <div class="container">
-    
-    <!-- Barra di navigazione -->
+
+    <!-- 1. In alto a tutto, allineato a destra: [Link scorrevoli] <- [Menu] [Tema] -->
     <nav>
-      <a href="index.html">Homepage</a>
-      <a href="chi-sono.html" class="active">Chi sono</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Homepage</a>
+        <a href="chi-sono.html" class="active">Chi sono</a>
+      </div>
+
+      <button class="icon-btn menu-toggle" id="menuBtn" aria-label="Apri menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <button class="icon-btn theme-toggle" id="themeBtn" aria-label="Cambia tema" title="Cambia tema chiaro/scuro">
+        <!-- Icona Sole -->
+        <svg id="iconSun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"></circle>
+          <line x1="12" y1="2" x2="12" y2="5"></line>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+          <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+          <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+          <line x1="2" y1="12" x2="5" y2="12"></line>
+          <line x1="19" y1="12" x2="22" y2="12"></line>
+          <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+          <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+        </svg>
+        <!-- Icona Luna -->
+        <svg id="iconMoon" viewBox="0 0 24 24" style="display: none;">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
     </nav>
 
+    <!-- Barra luminosa divisoria -->
+    <div class="led-divider"></div>
+
+    <!-- Intestazione -->
     <header>
       <h1>Chi sono</h1>
       <p class="subtitle">
@@ -99,22 +338,20 @@
       </p>
     </header>
 
-<div class="about-card">
+    <!-- Scheda principale -->
+    <div class="about-card">
+      <img src="https://i1.sndcdn.com/artworks-GWI90Q3YY0wyU2LN-3dFWAw-t240x240.jpg" alt="Avatar Cristian" class="avatar-img">
 
-  <img src="https://i1.sndcdn.com/artworks-GWI90Q3YY0wyU2LN-3dFWAw-t240x240.jpg" style="display: block; margin: 20px auto; width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 3px solid #9370D8;">
-  <p></p>
-  <h2>Ciao, sono Cristian ✌🏼</h2>
-  <p>
-    Ho creato questo spazio per raccogliere le app e i giochi a cui lavoro. Per ora qui troverai soprattutto applicazioni, ma i giochi sono già in cantiere e arriveranno presto.
-  </p>
-  <p>
-    Costruire cose al computer è il mio modo preferito per mettere insieme tutto ciò che mi affascina: sono una persona curiosa e mi piace spaziare praticamente ovunque, dalla scienza e la matematica fino allo studio delle persone, delle lingue e del mondo. Quando non scrivo codice, passo il tempo tra libri, scrittura e illustrazione.
-  </p>
-  <p>
-    Questo progetto nasce così: senza troppe pretese, per il puro piacere di esplorare idee nuove e trasformarle in qualcosa di utile o divertente.
-  </p>
-</div>
-
+      <h2>Ciao, sono Cristian ✌🏼</h2>
+      <p>
+        Ho creato questo spazio per raccogliere le app e i giochi a cui lavoro. Per ora qui troverai soprattutto applicazioni, ma i giochi sono già in cantiere e arriveranno presto.
+      </p>
+      <p>
+        Costruire cose al computer è il mio modo preferito per mettere insieme tutto ciò che mi affascina: sono una persona curiosa e mi piace spaziare praticamente ovunque, dalla scienza e la matematica fino allo studio delle persone, delle lingue e del mondo. Quando non scrivo codice, passo il tempo tra libri, scrittura e illustrazione.
+      </p>
+      <p>
+        Questo progetto nasce così: senza troppe pretese, per il puro piacere di esplorare idee nuove e trasformarle in qualcosa di utile o divertente.
+      </p>
 
       <!-- Pillole interessi -->
       <div class="tags-wrap">
@@ -130,15 +367,59 @@
       </div>
     </div>
 
+    <!-- Donazioni -->
     <div class="support-wrap">
       <a href="https://www.paypal.me/liquidlabx" target="_blank" rel="noopener noreferrer" class="btn-support">
         Supportami con PayPal
       </a>
     </div>
 
+    <!-- Barra luminosa divisoria -->
+    <div class="led-divider"></div>
+
+    <!-- Footer -->
     <footer>
       <p>© 2026 Trashloop studio · <a href="privacy.html">Informativa sulla Privacy</a> · <a href="mailto:trashloopstudio@gmail.com">Contatti</a></p>
     </footer>
+
   </div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.classList.toggle('active');
+      menuBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+    const root = document.documentElement;
+
+    const savedTheme = localStorage.getItem('trashloop-theme');
+    if (savedTheme === 'light') {
+      root.setAttribute('data-theme', 'light');
+      iconSun.style.display = 'none';
+      iconMoon.style.display = 'block';
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('trashloop-theme', 'dark');
+        iconSun.style.display = 'block';
+        iconMoon.style.display = 'none';
+      } else {
+        root.setAttribute('data-theme', 'light');
+        localStorage.setItem('trashloop-theme', 'light');
+        iconSun.style.display = 'none';
+        iconMoon.style.display = 'block';
+      }
+    });
+  </script>
 </body>
 </html>
