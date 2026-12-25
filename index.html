@@ -5,25 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trashloop studio</title>
   <style>
-
-/* OOO */
-nav { display: flex; justify-content: center; gap: 24px; margin-bottom: 40px; }
-nav a { color: #9499a6; text-decoration: none; font-size: 0.95rem; font-weight: 500; padding-bottom: 4px; }
-nav a:hover { color: #f4f5f7; }
-nav a.active { color: #f4f5f7; border-bottom: 2px solid #e2e5ec; }
-/* OOO */
-
+    /* Reset veloce */
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #141518; color: #eceef2; line-height: 1.6; padding: 48px 20px; }
+
+    /* Sfondo scuro e font di sistema */
+    body { 
+      font-family: system-ui, -apple-system, sans-serif; 
+      background: #141518; 
+      color: #eceef2; 
+      line-height: 1.6; 
+      padding: 16px 20px 48px; 
+    }
     
-    /* Container leggermente più largo su PC per far stare bene 2 card affiancate */
     .container { max-width: 760px; margin: 0 auto; }
-    
+
+    /* Menu di navigazione in alto */
+    nav { 
+      display: flex; 
+      justify-content: center; 
+      gap: 24px; 
+      margin-bottom: 44px; 
+      padding-bottom: 12px;
+      border-bottom: 1px solid #22252b;
+    }
+    nav a { color: #9499a6; text-decoration: none; font-size: 0.95rem; font-weight: 500; padding-bottom: 4px; }
+    nav a:hover { color: #f4f5f7; }
+    nav a.active { color: #f4f5f7; border-bottom: 2px solid #e2e5ec; }
+
+    /* Logo e descrizione sotto */
     header { text-align: center; margin-bottom: 48px; }
-    h1 { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; color: #f4f5f7; }
+    
+    .logo-img {
+      max-width: 280px; /* Cambia qui per farlo più grande o più piccolo */
+      width: 100%;
+      height: auto;
+      margin: 0 auto 12px;
+      display: block;
+      mix-blend-mode: lighten; /* Rende trasparente l'eventuale sfondo nero */
+    }
+    
     .subtitle { color: #9499a6; font-size: 1.05rem; letter-spacing: 0.02em; max-width: 520px; margin: 0 auto; }
 
-    /* Griglia responsive: 1 colonna su mobile, 2 (o più) su PC */
+    /* Griglia per le app (1 colonna su telefono, 2 su pc) */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -31,7 +54,7 @@ nav a.active { color: #f4f5f7; border-bottom: 2px solid #e2e5ec; }
       margin-bottom: 20px;
     }
 
-    /* Card con flexbox per centrare tutto e tenere i bottoni allineati in basso */
+    /* Box della singola app */
     .card {
       background: #1d1f24;
       border: 1px solid #2c3038;
@@ -57,6 +80,7 @@ nav a.active { color: #f4f5f7; border-bottom: 2px solid #e2e5ec; }
 
     .card p { color: #b0b5c0; margin-bottom: 20px; flex-grow: 1; }
     
+    /* Tasto principale */
     .btn {
       display: inline-block;
       background: #e2e5ec;
@@ -68,8 +92,31 @@ nav a.active { color: #f4f5f7; border-bottom: 2px solid #e2e5ec; }
       font-size: 0.95rem;
     }
 
+    /* Link secondario sotto il tasto (es. privacy) */
+    .card-link {
+      display: block;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #767b87;
+      text-decoration: none;
+    }
+    .card-link:hover { color: #9fa4b0; }
+
+    /* Tasto PayPal */
     .support-wrap { text-align: center; margin: 36px 0 12px; }
-    .btn-support { display: inline-block; background: #252830; color: #eceef2; border: 1px solid #383d47; font-weight: 600; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-size: 0.95rem; }
+    .btn-support { 
+      display: inline-block; 
+      background: #252830; 
+      color: #eceef2; 
+      border: 1px solid #383d47; 
+      font-weight: 600; 
+      text-decoration: none; 
+      padding: 12px 24px; 
+      border-radius: 10px; 
+      font-size: 0.95rem; 
+    }
+
+    /* Footer */
     footer { text-align: center; margin-top: 48px; font-size: 0.85rem; color: #767b87; }
     footer a { color: #9fa4b0; text-decoration: none; }
   </style>
@@ -77,47 +124,54 @@ nav a.active { color: #f4f5f7; border-bottom: 2px solid #e2e5ec; }
 <body>
   <div class="container">
 
-<!-- Aggiungi questo subito dopo <div class="container"> in index.html -->
-<nav>
-  <a href="index.html" class="active">Homepage</a>
-  <a href="chi-sono.html">Chi sono</a>
-</nav>
+    <!-- Menu in alto -->
+    <nav>
+      <a href="index.html" class="active">Homepage</a>
+      <a href="chi-sono.html">Chi sono</a>
+    </nav>
 
-
+    <!-- Intestazione con logo -->
     <header>
-      <h1>Trashloop studio</h1>
+      <img src="./logo.png" alt="Trashloop studio" class="logo-img">
       <p class="subtitle">
         Sviluppatore indipendente, creo app per il gusto di farlo.
       </p>
     </header>
 
+    <!-- Vetrina app -->
     <div class="grid">
+      
+      <!-- QR flash -->
       <div class="card">
         <h2>QR flash</h2>
         <img src="./apps/qr-flash/icon.png" alt="Icona App" class="app-icon">
         <p>Generatore QRcode per URL, rispetta la privacy, 100% offline e condivisibile con un click.</p>
         <a href="#" class="btn">Google Play</a>
-<a href="./apps/qr-flash/qr-privacy.html" style="display: block; text-align: center; margin-top: 48px; font-size: 0.85rem; color: #767b87; text-decoration: none;">Privacy policy</a>
-
+        <a href="./apps/qr-flash/qr-privacy.html" class="card-link">Privacy policy</a>
       </div>
 
+      <!-- Grimorio 5e -->
       <div class="card">
         <h2>Grimorio 5e</h2>
         <img src="./apps/grimorio-5e/icon-grimorio.png" alt="Icona App" class="app-icon">
         <p>Scheda D&D5e automatizzata, lista incantesimi, lettore pdf/epub e tiradadi.</p>
         <a href="#" class="btn">Google Play</a>
       </div>
+
     </div>
 
+    <!-- Donazioni -->
     <div class="support-wrap">
-      <a href="https://www.paypal.me/liquidlabx" target="_blank" rel="noopener noreferrer" class="btn-support">
+      <a href="https://paypal.me" target="_blank" rel="noopener noreferrer" class="btn-support">
         Supportami con PayPal
       </a>
     </div>
 
+    <!-- Piè di pagina -->
     <footer>
       <p>© 2026 Trashloop studio · <a href="privacy.html">Informativa sulla Privacy</a> · <a href="mailto:trashloopstudio@gmail.com">Contatti</a></p>
     </footer>
+
   </div>
 </body>
 </html>
