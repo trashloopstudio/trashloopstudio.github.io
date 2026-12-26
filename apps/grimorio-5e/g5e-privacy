@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- NOME DELL'APP -->
+    <title>Grimorio delle meraviglie 5e - Privacy Policy | TrashLoop Studio</title>
+    <style>
+        body {
+            background-color: #151515;
+            color: #dcdcdc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        header {
+            border-bottom: 1px solid #333333;
+            padding-bottom: 20px;
+            margin-bottom: 35px;
+        }
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px;
+            color: #f0f0f0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            margin: 0;
+            color: #a0a0a0;
+            font-size: 16px;
+        }
+        h2 {
+            margin-top: 30px;
+            font-size: 19px;
+            color: #e8e8e8;
+        }
+        p, ul {
+            margin-bottom: 15px;
+            color: #bcbcbc;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        a {
+            color: #e0e0e0;
+            text-decoration: underline;
+        }
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a2a;
+            font-size: 14px;
+            color: #888888;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- NOME DELL'APP -->
+        <h1>Grimorio delle meraviglie 5e</h1>
+        <p class="subtitle">Privacy Policy &mdash; Un progetto di TrashLoop Studio</p>
+    </header>
+
+    <main>
+        <h2>1. Titolare del Trattamento</h2>
+        <p>L'applicazione <strong>Grimorio delle meraviglie 5e</strong> è sviluppata e gestita da <strong>Cristian Salmoiraghi</strong> nell'ambito del progetto personale e indipendente <strong>TrashLoop Studio</strong>. Per qualsiasi domanda o richiesta relativa alla privacy è possibile contattare lo sviluppatore all'indirizzo email: <a href="mailto:trashloopstudio@gmail.com">trashloopstudio@gmail.com</a>.</p>
+
+        <h2>2. Dati Raccolti e Trattamento Locale</h2>
+        <p><strong>Grimorio delle meraviglie 5e</strong> è progettata secondo il principio della privacy by design e funziona principalmente offline e in locale sul dispositivo dell'utente:</p>
+        <ul>
+            <li><strong>Nessuna raccolta di dati personali su server esterni:</strong> L'applicazione non richiede registrazione, non crea profili utente online e non trasmette dati personali, schede personaggio, note, documenti o statistiche d'uso a server dello sviluppatore o di terze parti.</li>
+            <li><strong>Archiviazione locale dei dati di gioco:</strong> Tutti i contenuti creati o inseriti dall'utente (schede personaggio automatizzate, liste di incantesimi personalizzate, appunti e documenti di testo redatti nell'editor integrato, impostazioni e tiri di dado) vengono salvati esclusivamente nel database interno del dispositivo e vengono eliminati disinstallando l'app o cancellandone i dati.</li>
+            <li><strong>Elaborazione locale di file e immagini:</strong> I file PDF importati dall'utente per la consultazione e le immagini caricate (es. ritratti dei personaggi o mappe) restano memorizzati unicamente nella memoria locale del dispositivo e non vengono mai caricati sul cloud né condivisi con lo sviluppatore.</li>
+        </ul>
+
+        <h2>3. Autorizzazioni e Funzionalità Utilizzate</h2>
+        <p>Per offrire le proprie funzionalità principali, l'app utilizza i selettori nativi e le autorizzazioni di sistema del dispositivo:</p>
+        <ul>
+            <li><strong>Accesso a Foto e Media / Selettore Foto (Photo Picker):</strong> L'app consente all'utente di selezionare immagini dalla galleria del dispositivo da associare alle schede personaggio o alle note. L'accesso è limitato ai soli file scelti esplicitamente dall'utente tramite il selettore di sistema.</li>
+            <li><strong>Accesso a File e Documenti (Storage Access Framework):</strong> L'app permette di importare e leggere documenti in formato PDF presenti sul dispositivo, nonché di importare file di backup in formato <strong>JSON</strong> precedentemente salvati. L'app accede esclusivamente ai file selezionati manualmente dall'utente tramite il gestore file di sistema.</li>
+            <li><strong>Esportazione e Condivisione di Backup (JSON):</strong> L'app include una funzione per esportare un file di backup dei dati inseriti (schede, note e configurazioni) in formato <strong>JSON</strong>. Il salvataggio nella memoria del dispositivo o la condivisione verso app esterne (es. cloud personale, email o messaggistica) avvengono esclusivamente su comando dell'utente tramite le API native del sistema operativo, senza alcun transito su server dello sviluppatore.</li>
+            <li><strong>Accesso alla Rete per il Controllo Aggiornamenti:</strong> L'app utilizza la connessione internet esclusivamente per verificare la disponibilità di nuove versioni dell'applicazione (controllo aggiornamenti in-app). Durante questa operazione non viene inviato alcun dato personale o contenuto creato dall'utente; il server o lo store ospitante (es. Google Play Store o repository di rilascio) riceve unicamente i normali dati tecnici di connessione (come l'indirizzo IP e il numero di versione corrente) necessari a rispondere alla richiesta.</li>
+        </ul>
+
+        <h2>4. Servizi di Terze Parti e Pubblicità</h2>
+        <p>L'applicazione non integra reti pubblicitarie, strumenti di tracciamento o SDK di analisi di terze parti. Qualora l'app venga scaricata o aggiornata tramite store ufficiali (es. Google Play Store) o piattaforme esterne, tali servizi potrebbero trattare dati tecnici autonomi secondo le rispettive informative sulla privacy.</p>
+
+        <h2>5. Sicurezza e Diritti dell'Utente (GDPR)</h2>
+        <p>In conformità con il Regolamento UE 2016/679 (GDPR), poiché tutti i dati, le note, i documenti PDF, i backup JSON e i file multimediali sono trattati esclusivamente in locale senza alcuna raccolta o conservazione sui sistemi dello sviluppatore, l'utente mantiene in ogni momento il pieno controllo, l'accesso e la disponibilità delle proprie informazioni direttamente dal proprio dispositivo.</p>
+
+        <h2>6. Modifiche alla Presente Privacy Policy</h2>
+        <p>Lo sviluppatore si riserva il diritto di aggiornare questa informativa qualora venissero introdotte nuove funzionalità nell'applicazione. Eventuali modifiche saranno pubblicate su questa pagina con la relativa data di aggiornamento.</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 TrashLoop Studio &mdash; Ultimo aggiornamento: dicembre 2026</p>
+    </footer>
+</body>
+</html>
